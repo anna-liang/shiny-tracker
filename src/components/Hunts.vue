@@ -80,7 +80,9 @@ const handleUpdatePokemon = (id: string) => {
           `https://pokeapi.co/api/v2/pokemon/${hunt?.pokemon?.replace(/[' ']/g, '-')}`,
         )
         hunt.pokemonId = pokemonResult.data.id
-        hunt.sprite = pokemonResult.data.sprites.other.showdown.front_shiny
+        hunt.sprite =
+          pokemonResult.data.sprites.other.showdown.front_shiny ||
+          pokemonResult.data.sprites.front_shiny
         handleUpdateHunt(id)
         // if updated pokemon is active
         if (hunt.active) handleSetActiveHunt(id, true)
