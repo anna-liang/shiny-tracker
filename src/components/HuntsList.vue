@@ -63,6 +63,7 @@ const handleNewHunt = () => {
     phase: 0,
     shinyCharm: false,
     active: false,
+    isComplete: false,
   }
   hunts.value.unshift(newHunt)
   setHuntsInLocalStorage()
@@ -115,6 +116,7 @@ const handleDeleteHunt = (id: string) => {
         phase: 0,
         shinyCharm: false,
         active: false,
+        isComplete: false,
       })
     }
     hunts.value.splice(huntIndex, 1)
@@ -135,6 +137,7 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
           phase: 0,
           shinyCharm: false,
           active: false,
+          isComplete: false,
         })
       }
     } else {
@@ -143,10 +146,21 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
   })
   handleUpdateHunt(id)
 }
+
+const handleSetCompletedHunt = (id: string) => {
+  // find modified hunt
+  const huntIndex = hunts.value.findIndex((hunt: Hunt) => hunt.id === id)
+  // update hunt in store
+  if (huntIndex !== -1) {
+    hunts.value[huntIndex].isComplete = !hunts.value[huntIndex].isComplete
+    hunts.value[huntIndex].active = false
+    setHuntsInLocalStorage()
+  }
+}
 </script>
 
 <template>
-  <v-btn @click="handleNewHunt" variant="outlined" color="#e8ba17" class="mt-8 w-[200px] mb-2">
+  <v-btn @click="handleNewHunt" variant="outlined" color="#e8ba17" class="mt-8 w-50 mb-2">
     NEW HUNT
   </v-btn>
   <v-text-field
@@ -158,16 +172,22 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
     required
     variant="underlined"
     :style="{ width: '200px' }"
+    class="mt-4"
   ></v-text-field>
   <div
-    :class="['my-15', hunts.length > 0 ? 'border-1' : 'border-0', 'rounded-lg', 'py-8', 'px-2']"
+    :class="['my-15', hunts.length > 0 ? 'border' : 'border-0', 'rounded-lg', 'overflow-hidden']"
     :style="{
       width: '80vw',
       borderColor: '#ced2d1',
     }"
   >
-    <v-form v-for="(hunt, index) in hunts" :key="hunt.id">
-      <div class="grid grid-cols-1 md:grid-cols-5 md:gap-4 align-center">
+    <v-form v-for="(hunt, index) in hunts" :key="hunt.id"
+      :style="{ 
+        backgroundColor: hunt.isComplete ? '#d8bf3c' : '', 
+        color: hunt.isComplete ? 'black' : ''
+      }"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-5 md:gap-4 align-center pt-4 px-4">
         <div class="grid justify-items-center">
           <img :src="hunt.sprite" class="max-w-35 max-h-35 lg:max-w-40 lg:max-h-40" />
         </div>
@@ -182,6 +202,7 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
             name="pokemon"
             :items="allPokemonNames"
             variant="underlined"
+            :disabled="hunt.isComplete"
           ></v-autocomplete>
           <v-select
             label="Game Version"
@@ -190,6 +211,7 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
             name="game"
             :items="Object.values(GameVersions).reverse()"
             variant="underlined"
+            :disabled="hunt.isComplete"
           >
           </v-select>
         </div>
@@ -201,6 +223,7 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
             name="method"
             :items="Object.values(Method)"
             variant="underlined"
+            :disabled="hunt.isComplete"
           >
           </v-select>
           <v-text-field
@@ -210,6 +233,7 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
             name="phase"
             required
             variant="underlined"
+            :disabled="hunt.isComplete"
           ></v-text-field>
         </div>
         <div class="grid justify-items-center align-items-center mb-8">
@@ -221,13 +245,15 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
               name="shinyCharm"
               density="compact"
               hide-details
+              :disabled="hunt.isComplete"
             ></v-checkbox>
           </v-layout>
           <v-btn
             :variant="hunt.active ? 'flat' : 'outlined'"
             color="green"
-            class="mt-1 ml-1 mb-4 w-[120px] md:w-[100px] lg:w-[120px]"
+            class="mt-1 ml-1 mb-4 w-30 md:w-25 lg:w-30"
             @click="handleSetActiveHunt(hunt.id)"
+            :disabled="hunt.isComplete"
             >ACTIVE</v-btn
           >
           <!-- TODO: add warning -->
@@ -235,13 +261,21 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
             prepend-icon="mdi-trash-can-outline"
             variant="outlined"
             color="red"
-            class="ml-1 w-[120px] md:w-[100px] lg:w-[120px]"
+            class="ml-1 w-30 mb-4 md:w-25 lg:w-30"
             @click="handleDeleteHunt(hunt.id)"
+            :disabled="hunt.isComplete"
             >DELETE</v-btn
+          >
+          <v-btn
+            :variant="hunt.isComplete ? 'flat' : 'outlined'"
+            color="#ceb42a"
+            class="ml-1 w-30 md:w-25 lg:w-30"
+            @click="handleSetCompletedHunt(hunt.id)"
+            >COMPLETE</v-btn
           >
         </div>
       </div>
-      <hr v-if="index !== hunts.length - 1" class="my-6" :style="{ color: '#ced2d1' }" />
+      <hr v-if="index !== hunts.length - 1" :style="{ color: '#ced2d1' }" />
     </v-form>
   </div>
 </template>

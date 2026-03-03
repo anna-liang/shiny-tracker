@@ -17,6 +17,7 @@ const defaultActiveHuntContext: ActiveHuntContext = {
     phase: 0,
     shinyCharm: false,
     active: true,
+    isComplete: false,
   },
   handleIncrement: () => {},
   handleDecrement: () => {},

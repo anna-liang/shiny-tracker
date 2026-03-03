@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Counter from '@/components/Counter.vue'
-import Hunts from '@/components/Hunts.vue'
+import CounterComponent from '@/components/CounterComponent.vue'
+import HuntsList from '@/components/HuntsList.vue'
 import { type Hunt, Method, View } from '@/types'
 import { provide, ref, onMounted } from 'vue'
 import ThemeSwitch from '@/components/ThemeSwitch.vue'
@@ -14,6 +14,7 @@ const activeHunt = ref<Hunt>({
   phase: 0,
   shinyCharm: false,
   active: false,
+  isComplete: false,
 })
 
 onMounted(() => {
@@ -112,8 +113,8 @@ provide('step', {
         </v-tab>
       </v-tabs>
 
-      <Counter v-if="view === View.Counter" />
-      <Hunts v-if="view === View.Hunts" />
+      <CounterComponent v-if="view === View.Counter" />
+      <HuntsList v-if="view === View.Hunts" />
     </div>
   </div>
 </template>

@@ -47,5 +47,6 @@ export interface Hunt {
   shinyCharm: boolean
   active: boolean
   sprite?: string
+  isComplete: boolean
   // date: string
 }
