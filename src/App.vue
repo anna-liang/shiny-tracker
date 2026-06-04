@@ -29,5 +29,5 @@ provide('theme', { isDark, toggleTheme })
 </script>
 
 <template>
-  <HomeView />
+    <HomeView />
 </template>

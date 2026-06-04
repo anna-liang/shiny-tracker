@@ -3,6 +3,7 @@ import { GameVersions, Method, type Hunt } from '@/types'
 import { v4 as uuidv4 } from 'uuid'
 import { ref, onMounted, inject, nextTick } from 'vue'
 import axios from 'axios'
+import DeleteModal from './DeleteModal.vue'
 
 interface StepContext {
   step: number
@@ -28,6 +29,8 @@ const { handleUpdateActiveHunt } =
   inject<ActiveHuntContext>('activeHunt') || defaultActiveHuntContext
 const { step, handleUpdateStep } = inject<StepContext>('step') || defaultStepContext
 const stepRef = ref<number | string>(step)
+const isModalOpen = ref(false)
+const deleteHunt = ref<string>('')
 
 onMounted(async () => {
   const storedHunts = localStorage.getItem('hunts')
@@ -157,9 +160,28 @@ const handleSetCompletedHunt = (id: string) => {
     setHuntsInLocalStorage()
   }
 }
+
+const handleModalOpen = (huntId: string) => {
+  deleteHunt.value = huntId
+  isModalOpen.value = true
+}
+
+const handleModalClose = () => {
+  isModalOpen.value = false
+}
+
+const handleModalConfirm = () => {
+  handleDeleteHunt(deleteHunt.value)
+  isModalOpen.value = false
+}
 </script>
 
 <template>
+  <DeleteModal
+    :isModalOpen="isModalOpen"
+    :onClose="handleModalClose"
+    :onConfirm="handleModalConfirm"
+    />
   <v-btn @click="handleNewHunt" variant="outlined" color="#e8ba17" class="mt-8 w-50 mb-2">
     NEW HUNT
   </v-btn>
@@ -262,7 +284,7 @@ const handleSetCompletedHunt = (id: string) => {
             variant="outlined"
             color="red"
             class="ml-1 w-30 mb-4 md:w-25 lg:w-30"
-            @click="handleDeleteHunt(hunt.id)"
+            @click="handleModalOpen(hunt.id)"
             :disabled="hunt.isComplete"
             >DELETE</v-btn
           >
@@ -275,7 +297,7 @@ const handleSetCompletedHunt = (id: string) => {
           >
         </div>
       </div>
-      <hr v-if="index !== hunts.length - 1" :style="{ color: '#ced2d1' }" />
+      <hr v-if="index !== hunts.length - 1" :style="{ color: '#424543' }" />
     </v-form>
   </div>
 </template>
