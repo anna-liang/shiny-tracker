@@ -13,6 +13,8 @@ export enum Method {
   FriendSafari = 'Friend Safari',
   ChainFishing = 'Chain Fishing',
   SOS = 'SOS Chaining',
+  DynamaxAdventures = 'Dynamax Adventures',
+  MassOutbreaks = 'Mass Outbreaks',
 }
 
 export enum GameVersions {
