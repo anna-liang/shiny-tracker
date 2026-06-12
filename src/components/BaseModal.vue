@@ -27,11 +27,11 @@ const modalState = computed({
 </script>
 
 <template>
-  <Dialog v-model:visible="modalState" :header="props.header" :style="{ width: '50vw' }">
+  <Dialog v-model:visible="modalState" modal :header="props.header" :style="{ width: '50vw' }">
     <template #container="">
-      <div class="flex flex-col justify-center items-center h-48">
+      <div class="flex flex-col justify-center items-center h-48 mx-8">
         <slot />
-        <div class="flex content-between">
+        <div class="flex justify-center mt-6">
           <v-btn @click="props.onClose" variant="outlined" :color="props.closeColour" :class="props.closeStyle">
             {{ props.closeText }}
           </v-btn>

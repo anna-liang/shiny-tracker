@@ -43,7 +43,6 @@ const handleDecrement = () => {
 }
 
 const handleReset = () => {
-  // TODO: add warning
   activeHunt.value.count = 0
   handleUpdateHunt()
 }

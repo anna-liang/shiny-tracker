@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Method, type Hunt } from '@/types'
-import { inject } from 'vue'
+import { inject, ref } from 'vue'
+import ResetModal from './ResetModal.vue'
 
 interface ActiveHuntContext {
   activeHunt: Hunt
@@ -26,9 +27,29 @@ const defaultActiveHuntContext: ActiveHuntContext = {
 
 const { activeHunt, handleIncrement, handleDecrement, handleReset } =
   inject<ActiveHuntContext>('activeHunt') || defaultActiveHuntContext
+
+const isModalOpen = ref(false)
+
+const handleModalOpen = () => {
+  isModalOpen.value = true
+}
+
+const handleModalClose = () => {
+  isModalOpen.value = false
+}
+
+const handleModalConfirm = () => {
+  handleReset()
+  isModalOpen.value = false
+}
 </script>
 
 <template>
+  <ResetModal
+    :isModalOpen="isModalOpen"
+    :onClose="handleModalClose"
+    :onConfirm="handleModalConfirm"
+    />
   <img :src="activeHunt.sprite" class="max-w-40 mt-8" />
   <!-- TODO: change to editable text -->
   <h1 class="my-4 text-[40px]">{{ activeHunt.count }}</h1>
@@ -55,6 +76,6 @@ const { activeHunt, handleIncrement, handleDecrement, handleReset } =
         +
       </v-btn>
     </div>
-    <v-btn variant="outlined" color="red" @click="handleReset" width="500" height="40">RESET</v-btn>
+    <v-btn variant="outlined" color="red" @click="handleModalOpen" width="500" height="40">RESET</v-btn>
   </div>
 </template>

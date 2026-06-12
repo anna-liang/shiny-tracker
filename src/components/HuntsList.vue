@@ -278,7 +278,6 @@ const handleModalConfirm = () => {
             :disabled="hunt.isComplete"
             >ACTIVE</v-btn
           >
-          <!-- TODO: add warning -->
           <v-btn
             prepend-icon="mdi-trash-can-outline"
             variant="outlined"
