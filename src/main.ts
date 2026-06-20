@@ -11,26 +11,33 @@ import Aura from '@primeuix/themes/aura';
 import { createApp } from 'vue'
 import App from './App.vue'
 
+const app = createApp(App)
+
 const vuetify = createVuetify({
   components,
   directives,
   icons: {
     defaultSet: 'mdi',
     aliases,
-    sets: {
-      mdi,
-    },
+    sets: { mdi },
   },
   theme: {
     defaultTheme: 'system',
   },
 })
 
-const app = createApp(App)
 app.use(vuetify)
+
 app.use(PrimeVue, {
   theme: {
-    preset: Aura
+    preset: Aura,
+    options: {
+      darkModeSelector: 'none',
+      cssLayer: {
+        name: 'primevue',
+        order: 'vuetify, primevue'
+      }
+    }
   }
 })
 
