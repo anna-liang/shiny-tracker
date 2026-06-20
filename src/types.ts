@@ -50,5 +50,6 @@ export interface Hunt {
   active: boolean
   sprite?: string
   isComplete: boolean
-  // date: string
+  startedAt?: string | null
+  completedAt?: string | null
 }

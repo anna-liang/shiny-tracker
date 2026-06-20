@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { ref, onMounted, inject, nextTick } from 'vue'
 import axios from 'axios'
 import DeleteModal from './DeleteModal.vue'
+import type { ThemeContext } from './ThemeSwitch.vue'
 
 interface StepContext {
   step: number
@@ -23,6 +24,11 @@ const defaultActiveHuntContext: ActiveHuntContext = {
   handleUpdateActiveHunt: () => {},
 }
 
+const defaultThemeContext: ThemeContext = {
+  isDark: false,
+  toggleTheme: () => {},
+}
+
 const hunts = ref<Hunt[]>([])
 const allPokemonNames = ref<string[]>([])
 const { handleUpdateActiveHunt } =
@@ -31,6 +37,7 @@ const { step, handleUpdateStep } = inject<StepContext>('step') || defaultStepCon
 const stepRef = ref<number | string>(step)
 const isModalOpen = ref(false)
 const deleteHunt = ref<string>('')
+const { isDark } = inject<ThemeContext>('theme') || defaultThemeContext
 
 onMounted(async () => {
   const storedHunts = localStorage.getItem('hunts')
@@ -67,6 +74,8 @@ const handleNewHunt = () => {
     shinyCharm: false,
     active: false,
     isComplete: false,
+    startedAt: null,
+    completedAt: null,
   }
   hunts.value.unshift(newHunt)
   setHuntsInLocalStorage()
@@ -120,6 +129,8 @@ const handleDeleteHunt = (id: string) => {
         shinyCharm: false,
         active: false,
         isComplete: false,
+        startedAt: null,
+        completedAt: null,
       })
     }
     hunts.value.splice(huntIndex, 1)
@@ -141,6 +152,8 @@ const handleSetActiveHunt = (id: string, isActive?: boolean) => {
           shinyCharm: false,
           active: false,
           isComplete: false,
+          startedAt: null,
+          completedAt: null,
         })
       }
     } else {
@@ -236,6 +249,15 @@ const handleModalConfirm = () => {
             :disabled="hunt.isComplete"
           >
           </v-select>
+          <v-date-input 
+            @update:model-value="handleUpdateHunt(hunt.id)"
+            v-model="hunt.startedAt"
+            clearable 
+            prepend-icon="" 
+            label="Date Started" 
+            variant="underlined" 
+            :disabled="hunt.isComplete">
+          </v-date-input>
         </div>
         <div>
           <v-select
@@ -257,6 +279,15 @@ const handleModalConfirm = () => {
             variant="underlined"
             :disabled="hunt.isComplete"
           ></v-text-field>
+          <v-date-input 
+            @update:model-value="handleUpdateHunt(hunt.id)"
+            v-model="hunt.completedAt"
+            clearable 
+            prepend-icon="" 
+            label="Date Completed" 
+            variant="underlined" 
+            :disabled="hunt.isComplete">
+          </v-date-input>
         </div>
         <div class="grid justify-items-center align-items-center mb-8">
           <v-layout>
@@ -296,7 +327,7 @@ const handleModalConfirm = () => {
           >
         </div>
       </div>
-      <hr v-if="index !== hunts.length - 1" :style="{ color: '#424543' }" />
+      <hr v-if="index !== hunts.length - 1" :style="{ color: isDark ? '#424543' : '#ced2d1' }" />
     </v-form>
   </div>
 </template>

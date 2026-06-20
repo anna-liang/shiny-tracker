@@ -7,6 +7,7 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import '@mdi/font/css/materialdesignicons.css'
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
+import * as labsComponents from 'vuetify/labs/components'
 
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -14,7 +15,10 @@ import App from './App.vue'
 const app = createApp(App)
 
 const vuetify = createVuetify({
-  components,
+  components: {
+    ...components,
+    ...labsComponents
+  },
   directives,
   icons: {
     defaultSet: 'mdi',

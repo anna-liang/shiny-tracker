@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject } from 'vue'
 
-interface ThemeContext {
+export interface ThemeContext {
   isDark: boolean
   toggleTheme: () => void
 }
